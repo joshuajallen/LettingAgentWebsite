@@ -16,7 +16,8 @@ import { site } from "@/site.config";
 
 export async function generateStaticParams() {
   const { listings } = await getCatalogue();
-  return listings.map((l) => ({ slug: l.slug }));
+  // Cache Components refuses an empty list; with an empty Sheet, a placeholder that renders the not-found page.
+  return listings.length ? listings.map((l) => ({ slug: l.slug })) : [{ slug: "none" }];
 }
 
 function summary(l: Listing) {

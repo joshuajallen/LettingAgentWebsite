@@ -3,6 +3,7 @@ import { site } from "@/site.config";
 import { whatsapp } from "@/lib/format";
 import { Icon } from "./Icon";
 import { SavedCount } from "./SaveButton";
+import { MenuPanel } from "./MenuPanel";
 
 const main = [
   { href: "/rent", label: "Rent" },
@@ -49,7 +50,7 @@ export function Header() {
             <Icon name="chat" size={18} />
             <span>WhatsApp</span>
           </a>
-          {/* Native popover: opens and closes without any JavaScript of ours. */}
+          {/* Native popover; MenuPanel closes it when a link is tapped. */}
           <button type="button" className="icon-button menu-button" popoverTarget="menu" aria-label="Menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
               <path d="M4 8h16M4 16h16" />
@@ -57,7 +58,7 @@ export function Header() {
           </button>
         </div>
       </div>
-      <div id="menu" popover="auto" className="menu">
+      <MenuPanel>
         <nav aria-label="Menu" className="menu__nav">
           {[...main, ...more].map((l) => (
             <Link key={l.href} href={l.href} className="menu__link">
@@ -72,7 +73,7 @@ export function Header() {
         <button type="button" className="icon-button menu__close" popoverTarget="menu" popoverTargetAction="hide" aria-label="Close menu">
           <Icon name="close" />
         </button>
-      </div>
+      </MenuPanel>
     </header>
   );
 }

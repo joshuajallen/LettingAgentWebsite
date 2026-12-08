@@ -1,0 +1,7 @@
+# Secrets live in Vercel's Environment Variables, never in the upload.
+.env*
+!.env.example
+node_modules
+.next
+.hallmark
+tsconfig.tsbuildinfo

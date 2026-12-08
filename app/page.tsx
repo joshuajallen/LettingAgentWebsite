@@ -96,6 +96,7 @@ export default async function Home() {
         </form>
       </section>
 
+      {featured.length > 0 && (
       <section className="section container" aria-labelledby="featured-title" data-reveal>
         <div className="section__head">
           <h2 id="featured-title">Homes I’d go and see first</h2>
@@ -109,6 +110,7 @@ export default async function Home() {
           ))}
         </ul>
       </section>
+      )}
 
       {tiles.length >= 2 && (
         <section className="section container" aria-labelledby="stats-title" data-reveal>

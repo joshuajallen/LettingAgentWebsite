@@ -25,7 +25,8 @@ export async function getCatalogue(): Promise<Catalogue> {
   cacheLife("listings");
   cacheTag("listings");
 
-  const useGoogle = googleConfigured();
+  // USE_SAMPLE_DATA=1 keeps the sample homes showing even when Google is connected.
+  const useGoogle = googleConfigured() && process.env.USE_SAMPLE_DATA?.trim() !== "1";
   let rows: RawRow[];
   let photos: Record<string, string[]>;
   try {

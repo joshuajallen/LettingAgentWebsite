@@ -2,13 +2,13 @@
 // Nothing else in the codebase should hardcode a name, number or address.
 
 export const site = {
-  businessName: "[Agency name]",
+  businessName: "Shaneels Lettings",
   agentName: "[Agent name]",
   // Path to a logo in /public, e.g. "/logo.svg". Leave null to show the business name as text.
   logo: null as string | null,
 
-  phone: "+254 700 000 000", // shown on the site and used for tel: links
-  whatsapp: "254700000000", // international format, digits only, no + or spaces
+  phone: "+254 712 372 286", // shown on the site and used for tel: links
+  whatsapp: "254712372286", // international format, digits only, no + or spaces
   email: "hello@example.com",
   officeArea: "Nairobi, Kenya", // no street address needed
 
